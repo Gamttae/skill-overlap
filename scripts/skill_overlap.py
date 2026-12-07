@@ -15,7 +15,7 @@ from collections import Counter
 # about the job (found by calibration: "Portable agent skill for ..." made unrelated skills look alike).
 STOP = set("""a an and are as at be by can do for from has have how i if in into is it its of on or that the this
 to use used using when where which while with you your will not any all also than then them they their these those
-before after each every per via only other more most such
+before after each every per via only other more most such without first repo repos repository publish
 portable agent agents skill skills claude code codex gemini chatgpt github works playbook pasted chat cli""".split())
 SHORT_OK = {"ci", "cd", "js", "ts", "md", "db", "ux", "ui", "qa", "pr", "ai", "ml", "go", "os", "io", "id"}
 DEFAULT_THRESHOLD = 0.2
