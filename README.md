@@ -30,12 +30,18 @@ different words can still compete, and similar wording can be fine when the skil
 ## Why the default threshold is 0.2
 
 Boilerplate words ("portable agent skill", tool names such as claude/codex/gemini/github) are ignored, because
-"Portable agent skill for ..." made unrelated skills look alike. After that, I scored 30 SKILL.md files from one
-author's skill repos (no ground truth, so this is a calibration, not a benchmark). Of 435 pairs, 5 reached 0.2 or more. The top ones are
-pairs a human would call close: a11y-check vs design-audit 0.27, debug-method vs debug-repro 0.22. Others are
-plausible false positives (license-check vs readme 0.24 share repo-publishing words; dockerfile-lint vs sql-guard
-0.19 share generic lint words). So 0.2 gives a short list to review; lower it (0.15) to see more, raise it to see less.
-Skills with long, varied descriptions score low even when they compete. I have not tested the paper's own pairs.
+"Portable agent skill for ..." made unrelated skills look alike. After that, I scored 29 SKILL.md files from one author's skill repos (snapshot taken 2026-12-07; the set grows, so
+re-measure on yours; no ground truth, so this is a calibration, not a benchmark). Of 406 pairs, 4 reached 0.2 or more:
+a11y-check vs design-audit 0.27, debug-method vs debug-repro 0.23, a11y-check vs seo-audit 0.22 and
+license-check vs readme 0.20. The first two are pairs a human would call close. license-check vs readme is a likely false
+positive: they share license/publish/release words but do different jobs (generic repo words are now stopwords, and it
+still sits right at the threshold). So 0.2 gives a short list to review; lower it (0.15) to see more, raise it to see less.
+Skills with long, varied descriptions score low even when they compete.
+
+Known limits: "not" is a stopword, so "do not use for X" and "use for X" look the same. Tokens like `.docx` are matched as
+the word "docx", so a skill that says "Word documents" and one that says ".docx" do not match. I tried four synthetic
+descriptions written like the paper's docx/doc/pdf/xlsx examples (my paraphrase, not the paper's text): docx vs doc scored
+0.14, below docx vs xlsx at 0.17, so the tool misses that pair at the default threshold. I have not run the paper's own data.
 
 ## Which one wins on a name clash
 
