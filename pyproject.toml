@@ -1,0 +1,13 @@
+[project]
+name = "skill-overlap"
+version = "0.2.0"
+description = "Screen installed agent skills for competing descriptions"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+skill-overlap = "skill_overlap:main"
+
+[tool.setuptools]
+package-dir = { "" = "scripts" }
+py-modules = ["skill_overlap"]
