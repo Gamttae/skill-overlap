@@ -49,6 +49,12 @@ worth renaming either way.
 whole-system health check, with its own method (I did not verify how). skill-overlap is a minimal zero-dependency,
 single-file alternative using TF-IDF, and reads plain directories, so it also works on Codex or Gemini skill layouts.
 
+Others that cover overlap or trigger testing (descriptions are from their repo pages as read on 2026-12-07; I did not run them):
+[google/skill-reach](https://github.com/google/skill-reach) (evaluation suite for skill triggering and collision detection),
+[TanbirRamim/skill-trigger-bench](https://github.com/TanbirRamim/skill-trigger-bench) (overlap lint, description budget and trigger-rate eval),
+[acus9345/triggerspec](https://github.com/acus9345/triggerspec) (offline trigger tests and collision reports).
+skill-overlap does not test triggering. It only compares descriptions with each other.
+
 ## Install as a skill
 
 Copy this folder to `~/.claude/skills/`, `~/.codex/skills/` or `~/.gemini/skills/`.
