@@ -43,6 +43,12 @@ For the same name, the Claude Code docs say enterprise beats personal and person
 ([skills docs](https://code.claude.com/docs/en/skills), "Resolve skills that share a name"). Duplicate names found here are
 worth renaming either way.
 
+## Related tools
+
+[claude-skills-doctor](https://github.com/gulmezeren2-byte/claude-skills-doctor) also reports description collisions as part of a
+whole-system health check, with its own method (I did not verify how). skill-overlap is a minimal zero-dependency,
+single-file alternative using TF-IDF, and reads plain directories, so it also works on Codex or Gemini skill layouts.
+
 ## Install as a skill
 
 Copy this folder to `~/.claude/skills/`, `~/.codex/skills/` or `~/.gemini/skills/`.
