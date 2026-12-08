@@ -1,6 +1,14 @@
 # skill-overlap
 
 Screen your installed agent skills for descriptions that may compete, before the model picks the wrong one.
+## Install
+
+```bash
+pip install skill-overlap
+# or, without pip (needs Python 3.9+ on PATH):
+npx skill-overlap
+```
+
 
 ## Why
 
